@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-serif: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    scroll-padding-top: 76px;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.72;
+    letter-spacing: -0.005em;
+    color: #363532;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .dark body {
+    color: #d4d2cc;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #262523 !important;
+  }
+
+  .dark h1, .dark h2, .dark h3, .dark h4 {
+    color: #e6e4de !important;
+  }
+}
+
+/* Minimal technical range slider */
+input[type="range"].opera-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #d6d3cb;
+  outline: none;
+  cursor: pointer;
+}
+
+.dark input[type="range"].opera-slider {
+  background: #363632;
+}
+
+input[type="range"].opera-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #1d4ed8;
+  border: 1.5px solid #f8f7f4;
+  transition: transform 0.12s ease;
+}
+
+.dark input[type="range"].opera-slider::-webkit-slider-thumb {
+  background: #60a5fa;
+  border-color: #121211;
+}
+
+input[type="range"].opera-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].opera-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: #1d4ed8;
+  border: 1.5px solid #f8f7f4;
+}
+
+/* KaTeX typography polish */
+.katex-display {
+  margin: 0.4rem 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+
+.katex {
+  font-size: 1.02em !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes operaFlowDash {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.opera-flow-line {
+  stroke-dasharray: 6 6;
+  animation: operaFlowDash 1.15s linear infinite;
+}
+
+.opera-flow-line-slow {
+  stroke-dasharray: 5 5;
+  animation: operaFlowDash 1.85s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opera-flow-line,
+  .opera-flow-line-slow {
+    animation: none;
+  }
+}
