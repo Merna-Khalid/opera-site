@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { OPERA_DATA } from "@/data/operaData";
+import { ScrollHint } from "./ScrollHint";
 
 const GH_FIGURES = "https://github.com/Merna-Khalid/OPERA-LM/blob/main/docs/figures";
 
@@ -75,7 +76,7 @@ export function FlashDecoderLab() {
             <div className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">{cfg.note}</div>
           </div>
 
-          <div className="inline-flex border-b border-stone-200 dark:border-stone-800">
+          <div className="flex flex-wrap border-b border-stone-200 dark:border-stone-800">
             {(["d1024_L3", "d1024_L11"] as const).map((k) => {
               const active = modelKey === k;
               return (
@@ -134,7 +135,7 @@ export function FlashDecoderLab() {
 
         <div className="grid divide-y divide-stone-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0 dark:divide-stone-800">
           {/* Latency */}
-          <div className="p-5 lg:col-span-7">
+          <div className="min-w-0 p-5 lg:col-span-7">
             <h3 className="text-xl font-semibold">Single-Stream Latency (ms / byte, lower is better)</h3>
 
             <div className="mt-5 space-y-4">
@@ -268,7 +269,9 @@ export function FlashDecoderLab() {
           </div>
 
           {showTable7 && (
-            <div className="overflow-x-auto rounded border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
+            <div>
+              <ScrollHint breakpoint="sm" label="Swipe table horizontally" />
+              <div className="opera-scroll-x overflow-x-auto rounded border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
               <table className="w-full text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b border-stone-200 bg-paper-50 font-mono text-[10.5px] uppercase text-stone-500 dark:border-stone-800 dark:bg-charcoal-950">
@@ -325,6 +328,7 @@ export function FlashDecoderLab() {
                   </tr>
                 </tbody>
               </table>
+              </div>
             </div>
           )}
 

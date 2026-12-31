@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Play, Pause, RotateCcw, StepForward } from "lucide-react";
+import { ScrollHint } from "./ScrollHint";
 import { EquationCard, MathInline } from "./Math";
 
 function ctz(n: number) {
@@ -114,7 +115,7 @@ export function FenwickLab() {
             </div>
           </div>
 
-          <div className="inline-flex border-b border-stone-200 dark:border-stone-800">
+          <div className="flex flex-wrap border-b border-stone-200 dark:border-stone-800">
             {(
               [
                 { id: "downsweep", label: "Training: Shared Downsweep" },
@@ -252,7 +253,8 @@ export function FenwickLab() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-md border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
+          <ScrollHint breakpoint="md" label="Swipe tree diagram horizontally" />
+          <div className="opera-scroll-x overflow-x-auto rounded-md border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
             <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[680px] w-full" role="img" aria-label="Dyadic Fenwick tree">
               <defs>
                 <marker id="fwFoldArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">

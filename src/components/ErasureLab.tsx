@@ -157,7 +157,7 @@ export function ErasureLab() {
             </div>
           </div>
 
-          <div className="inline-flex border-b border-stone-200 dark:border-stone-800">
+          <div className="flex flex-wrap border-b border-stone-200 dark:border-stone-800">
             {STORED_KEYS.map((k, idx) => {
               const active = targetKey === idx;
               return (
@@ -223,7 +223,7 @@ export function ErasureLab() {
         {/* Side-by-Side Comparison */}
         <div className="grid divide-y divide-stone-200 lg:grid-cols-2 lg:divide-x lg:divide-y-0 dark:divide-stone-800">
           {/* Quaternion Collapse */}
-          <div className="p-5">
+          <div className="min-w-0 p-5">
             <div className="font-mono text-[11px] uppercase tracking-wider text-red-700 dark:text-red-400">
               Era 2 · Unit-Quaternion Slot (Division Algebra H)
             </div>
@@ -281,7 +281,7 @@ export function ErasureLab() {
           </div>
 
           {/* Matrix Delta Rule */}
-          <div className="p-5">
+          <div className="min-w-0 p-5">
             <div className="font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Era 3 · OPERA v11 (32&times;32 Matrix Delta Rule)
             </div>

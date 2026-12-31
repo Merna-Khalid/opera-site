@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { OPERA_DATA } from "@/data/operaData";
 import { MathInline } from "./Math";
+import { ScrollHint } from "./ScrollHint";
 
 export function InspirationsSection() {
   const [cat, setCat] = useState("all");
@@ -116,7 +117,9 @@ export function InspirationsSection() {
           4D Fenwick tree upstream in an <MathInline tex="\mathcal{O}(T)" /> shared downsweep.
         </p>
 
-        <div className="mt-5 overflow-x-auto rounded-md border border-stone-300/80 bg-white dark:border-stone-800 dark:bg-charcoal-900">
+        <div className="mt-5">
+          <ScrollHint breakpoint="sm" label="Swipe comparison table horizontally" />
+          <div className="opera-scroll-x overflow-x-auto rounded-md border border-stone-300/80 bg-white dark:border-stone-800 dark:bg-charcoal-900">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-stone-200 bg-paper-50 font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:border-stone-800 dark:bg-charcoal-950">
@@ -151,6 +154,7 @@ export function InspirationsSection() {
               })}
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </section>

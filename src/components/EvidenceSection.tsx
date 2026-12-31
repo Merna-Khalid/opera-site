@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { OPERA_DATA, ScalingRung } from "@/data/operaData";
+import { ScrollHint } from "./ScrollHint";
 
 const FAMILY_STYLES: Record<string, { label: string; color: string }> = {
   opera_v11: { label: "OPERA-Byte (L=3)", color: "#1D4ED8" },
@@ -115,7 +116,7 @@ export function EvidenceSection() {
             </p>
           </div>
 
-          <div className="inline-flex border-b border-stone-200 dark:border-stone-800">
+          <div className="flex flex-wrap border-b border-stone-200 dark:border-stone-800">
             {(
               [
                 { id: "cProxy", label: "X: Compute C_proxy" },
@@ -171,7 +172,8 @@ export function EvidenceSection() {
             </span>
           </div>
 
-          <div className="relative overflow-x-auto rounded border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
+          <ScrollHint breakpoint="md" label="Swipe chart horizontally" />
+          <div className="opera-scroll-x relative overflow-x-auto rounded border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
             <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[680px] w-full" role="img" aria-label="Scaling comparison">
               {[1.1, 1.2, 1.3, 1.4, 1.5, 1.6].map((yv) => {
                 const y = yScale(yv);
@@ -379,7 +381,8 @@ export function EvidenceSection() {
                 <ArrowUpRight className="h-3 w-3" />
               </a>
             </div>
-            <div className="overflow-x-auto rounded border border-stone-300/80 bg-white dark:border-stone-800 dark:bg-charcoal-950">
+            <ScrollHint breakpoint="sm" label="Swipe table horizontally" />
+            <div className="opera-scroll-x overflow-x-auto rounded border border-stone-300/80 bg-white dark:border-stone-800 dark:bg-charcoal-950">
               <table className="w-full text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b border-stone-200 bg-paper-50 font-mono text-[11px] uppercase text-stone-500 dark:border-stone-800 dark:bg-charcoal-900">
@@ -440,7 +443,9 @@ export function EvidenceSection() {
             </button>
 
             {showDownstream && (
-              <div className="mt-2 overflow-x-auto rounded border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
+              <div className="mt-2">
+                <ScrollHint breakpoint="sm" label="Swipe table horizontally" />
+                <div className="opera-scroll-x overflow-x-auto rounded border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
                 <table className="w-full text-left text-xs tabular-nums">
                   <thead>
                     <tr className="border-b border-stone-200 bg-paper-50 font-mono text-[11px] uppercase text-stone-500 dark:border-stone-800 dark:bg-charcoal-950">
@@ -467,6 +472,7 @@ export function EvidenceSection() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             )}
           </div>
@@ -489,7 +495,7 @@ export function EvidenceSection() {
             </p>
           </div>
 
-          <div className="inline-flex border-b border-stone-200 dark:border-stone-800">
+          <div className="flex flex-wrap border-b border-stone-200 dark:border-stone-800">
             {(
               [
                 { id: "curves", label: "7 Checkpoints (1K–16K)" },
@@ -521,7 +527,9 @@ export function EvidenceSection() {
 
         <div className="p-5">
           {exView === "curves" && (
-            <div className="relative overflow-x-auto rounded border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
+            <div>
+              <ScrollHint breakpoint="md" label="Swipe chart horizontally" />
+              <div className="opera-scroll-x relative overflow-x-auto rounded border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
               <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[680px] w-full" role="img" aria-label="16K extrapolation">
                 <rect x={exM.l} y={exM.t} width={exPw * 0.12} height={exPh} className="fill-blue-700/10 dark:fill-blue-400/10" />
                 <text x={exM.l + 2} y={exM.t - 8} className="fill-blue-700 font-mono text-[10px] font-semibold dark:fill-blue-400">
@@ -610,12 +618,14 @@ export function EvidenceSection() {
                   </div>
                 </div>
               )}
+              </div>
             </div>
           )}
 
           {exView === "bootstrap" && (
             <div>
-              <div className="relative overflow-x-auto rounded border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
+              <ScrollHint breakpoint="md" label="Swipe chart horizontally" />
+              <div className="opera-scroll-x relative overflow-x-auto rounded border border-stone-200 bg-paper-50 p-3 dark:border-stone-800 dark:bg-charcoal-950">
                 <svg viewBox={`0 0 ${W} ${bH}`} className="min-w-[680px] w-full" role="img" aria-label="Paired bootstrap CIs">
                   <line x1={bM.l} y1={bY(0)} x2={W - bM.r} y2={bY(0)} stroke="#B91C1C" strokeWidth={1.6} strokeDasharray="5 4" />
                   <text x={W - bM.r - 6} y={bY(0) - 8} textAnchor="end" className="fill-red-700 font-mono text-[11px] font-semibold dark:fill-red-400">
@@ -776,7 +786,9 @@ export function EvidenceSection() {
           </div>
 
           {showTable4 && (
-            <div className="mt-2 overflow-x-auto rounded border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
+            <div className="mt-2">
+              <ScrollHint breakpoint="sm" label="Swipe table horizontally" />
+              <div className="opera-scroll-x overflow-x-auto rounded border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
               <table className="w-full text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b border-stone-200 bg-paper-50 font-mono text-[10.5px] uppercase text-stone-500 dark:border-stone-800 dark:bg-charcoal-950">
@@ -800,6 +812,7 @@ export function EvidenceSection() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           )}
         </div>

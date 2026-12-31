@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { EquationCard, MathInline } from "./Math";
+import { ScrollHint } from "./ScrollHint";
 
 type FlowMode = "train" | "infer";
 type ModelKey = "1024x3" | "320x3";
@@ -515,7 +516,7 @@ export function DataFlowLab() {
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Train / Inference Toggle */}
-            <div className="inline-flex rounded-md border border-stone-300 bg-paper-100 p-0.5 dark:border-stone-700 dark:bg-charcoal-900">
+            <div className="flex max-w-full flex-wrap rounded-md border border-stone-300 bg-paper-100 p-0.5 dark:border-stone-700 dark:bg-charcoal-900">
               <button
                 type="button"
                 onClick={() => setMode("train")}
@@ -541,7 +542,7 @@ export function DataFlowLab() {
             </div>
 
             {/* Config Toggle */}
-            <div className="inline-flex rounded-md border border-stone-300 bg-paper-100 p-0.5 dark:border-stone-700 dark:bg-charcoal-900">
+            <div className="flex max-w-full flex-wrap rounded-md border border-stone-300 bg-paper-100 p-0.5 dark:border-stone-700 dark:bg-charcoal-900">
               {(["1024x3", "320x3"] as ModelKey[]).map((k) => (
                 <button
                   key={k}
@@ -638,7 +639,10 @@ export function DataFlowLab() {
         </div>
 
         {/* Full-Network Multi-Layer SVG */}
-        <div className="overflow-x-auto bg-paper-50/70 p-4 dark:bg-charcoal-950/70">
+        <div className="bg-paper-50/70 px-4 pt-3 dark:bg-charcoal-950/70 lg:hidden">
+          <ScrollHint breakpoint="lg" label="Swipe full 3-layer diagram horizontally" />
+        </div>
+        <div className="opera-scroll-x overflow-x-auto bg-paper-50/70 p-4 dark:bg-charcoal-950/70">
           <svg
             viewBox="0 0 1160 688"
             className="min-w-[920px] w-full"
@@ -1450,7 +1454,7 @@ export function DataFlowLab() {
           {/* Top Row: Tensor Shapes/Norms + Training vs Inference Mechanics */}
           <div className="grid divide-y divide-stone-200 lg:grid-cols-2 lg:divide-x lg:divide-y-0 dark:divide-stone-800">
             {/* Col 1: Tensor Shapes & Norms */}
-            <div className="p-5">
+            <div className="min-w-0 p-5">
               <div className="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
                 Selected Stage · {inspector.scope}
               </div>
@@ -1481,7 +1485,7 @@ export function DataFlowLab() {
             </div>
 
             {/* Col 2: Training vs Inference Mechanics */}
-            <div className="p-5">
+            <div className="min-w-0 p-5">
               <div className="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
                 Execution &amp; Memory Mechanics
               </div>
@@ -1521,12 +1525,14 @@ export function DataFlowLab() {
             <div className="mb-2.5 font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
               Activation Gates &amp; Equation
             </div>
-            <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(240px,1fr)]">
-              <EquationCard
-                tex={inspector.equations ? undefined : inspector.tex}
-                equations={inspector.equations}
-                caption={inspector.gateLabel}
-              />
+            <div className="grid min-w-0 items-center gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(240px,1fr)]">
+              <div className="min-w-0">
+                <EquationCard
+                  tex={inspector.equations ? undefined : inspector.tex}
+                  equations={inspector.equations}
+                  caption={inspector.gateLabel}
+                />
+              </div>
               <div className="space-y-2.5">
                 {inspector.gateBars.map((b) => (
                   <div key={b.name}>

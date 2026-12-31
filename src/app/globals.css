@@ -12,6 +12,7 @@
   html {
     scroll-padding-top: 76px;
     font-size: 16px;
+    overflow-x: clip;
   }
 
   body {
@@ -19,6 +20,7 @@
     line-height: 1.72;
     letter-spacing: -0.005em;
     color: #363532;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -97,6 +99,17 @@ input[type="range"].opera-slider::-moz-range-thumb {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.opera-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 640px) {
+  .katex {
+    font-size: 0.9rem !important;
+  }
 }
 
 @keyframes operaFlowDash {

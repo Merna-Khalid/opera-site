@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { OPERA_DATA } from "@/data/operaData";
 import { EquationCard, EquationLegendItem, MathInline } from "./Math";
+import { ScrollHint } from "./ScrollHint";
 
 const STAGE_LEGENDS: Record<string, { items: EquationLegendItem[] }> = {
   stem: {
@@ -287,7 +288,9 @@ function ComposeNodeMiniDiagram() {
       <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-stone-500">
         4D Block-Gated Compose Node (n_b blocks of scalar s + 3-vector v)
       </div>
-      <svg viewBox="0 0 596 112" className="w-full" role="img" aria-label="4D compose node diagram">
+      <ScrollHint breakpoint="sm" label="Swipe node diagram horizontally" />
+      <div className="opera-scroll-x overflow-x-auto">
+        <svg viewBox="0 0 596 112" className="min-w-[520px] w-full" role="img" aria-label="4D compose node diagram">
         {/* Left & Right children */}
         <rect x={8} y={12} width={108} height={32} rx={4} className="fill-paper-100 stroke-stone-300 dark:fill-charcoal-850 dark:stroke-stone-700" />
         <text x={62} y={32} textAnchor="middle" className="fill-stone-800 font-mono text-[10.5px] font-medium dark:fill-stone-100">h_L = (s_L, v_L)</text>
@@ -328,6 +331,7 @@ function ComposeNodeMiniDiagram() {
         <rect x={524} y={37} width={64} height={36} rx={4} className="fill-stone-900 dark:fill-stone-100" />
         <text x={556} y={59} textAnchor="middle" className="fill-white font-mono text-[10.5px] font-semibold dark:fill-charcoal-950">h_par</text>
       </svg>
+      </div>
     </div>
   );
 }
@@ -460,12 +464,12 @@ export function ArchitectureLab() {
 
         <div className="grid gap-6 p-5 lg:grid-cols-12">
           {/* Interactive Visual SVG Block Schematic */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <InteractiveLayerSchematic activeId={activeId} onSelect={setActiveId} />
           </div>
 
           {/* Right Annotated Mathematical Inspector */}
-          <div className="flex flex-col justify-between rounded-md border border-stone-200 bg-paper-50 p-5 lg:col-span-7 dark:border-stone-800 dark:bg-charcoal-950/70">
+          <div className="flex min-w-0 flex-col justify-between rounded-md border border-stone-200 bg-paper-50 p-5 lg:col-span-7 dark:border-stone-800 dark:bg-charcoal-950/70">
             <div>
               <div className="font-mono text-[11px] uppercase tracking-wider text-blue-700 dark:text-blue-400">
                 Stage {stage.step} · {stage.tag}
@@ -522,7 +526,7 @@ export function ArchitectureLab() {
         {/* Overflow-Safe Activation Visual Plot & Explorer */}
         <div className="border-t border-stone-200 bg-paper-50 px-5 py-5 dark:border-stone-800 dark:bg-charcoal-950/60">
           <div className="grid items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">
                 Numerical Stability · Overflow-Safe Activation
               </div>
@@ -575,7 +579,7 @@ export function ArchitectureLab() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <PhiCurvePlot phiZ={phiZ} safePhi={safePhi} />
             </div>
           </div>
@@ -591,7 +595,9 @@ export function ArchitectureLab() {
             </button>
 
             {showTable3 && (
-              <div className="mt-2 overflow-x-auto rounded-md border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
+              <div className="mt-2">
+                <ScrollHint breakpoint="sm" label="Swipe table horizontally" />
+                <div className="opera-scroll-x overflow-x-auto rounded-md border border-stone-300 bg-white dark:border-stone-800 dark:bg-charcoal-900">
                 <table className="w-full text-left text-xs tabular-nums">
                   <thead>
                     <tr className="border-b border-stone-200 bg-paper-50 font-mono text-[11px] uppercase text-stone-500 dark:border-stone-800 dark:bg-charcoal-950">
@@ -618,6 +624,7 @@ export function ArchitectureLab() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             )}
           </div>

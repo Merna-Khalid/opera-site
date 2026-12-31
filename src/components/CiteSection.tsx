@@ -36,7 +36,7 @@ function CopyBlock({ label, text, buttonText = "Copy" }: { label?: string; text:
           {copied ? <Check className="h-3 w-3 text-emerald-700 dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
           {copied ? "Copied" : buttonText}
         </button>
-        <pre className="overflow-x-auto whitespace-pre-wrap break-words pr-28 font-mono text-xs leading-relaxed text-stone-800 dark:text-stone-200">
+        <pre className="opera-scroll-x overflow-x-auto whitespace-pre-wrap break-words pt-10 font-mono text-xs leading-relaxed text-stone-800 sm:pr-28 sm:pt-0 dark:text-stone-200">
           {text}
         </pre>
       </div>

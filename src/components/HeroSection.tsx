@@ -278,7 +278,7 @@ function InteractiveFrontispieceDiagram() {
         </svg>
 
         {/* Interactive step strip */}
-        <div className="mt-2 flex items-center justify-between border-t border-stone-200 pt-2.5 dark:border-stone-800">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-2.5 dark:border-stone-800">
           <span className="text-[11px] text-stone-500 dark:text-stone-400">
             Click any byte leaf or step:
           </span>
@@ -361,7 +361,7 @@ export function HeroSection() {
       </div>
 
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
             Position as Structure
           </h1>
